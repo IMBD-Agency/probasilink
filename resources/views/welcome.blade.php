@@ -429,24 +429,8 @@
                     const data = Object.fromEntries(formData.entries());
 
                     try {
-                        const response = await axios.post('/join-network', data);
-
-                        // Professional success message with SweetAlert2
-                        Swal.fire({
-                            title: 'Welcome to the Network!',
-                            text: response.data.message,
-                            icon: 'success',
-                            background: '#1e293b',
-                            color: '#f8fafc',
-                            confirmButtonColor: '#10b981',
-                            confirmButtonText: 'Great!'
-                        });
-
-                        // Close modal and reset form
-                        const modal = bootstrap.Modal.getInstance(document.getElementById('joinNetworkModal'));
-                        modal.hide();
-                        registrationForm.reset();
-
+                        await axios.post('/join-network', data);
+                        window.location.href = '/registered';
                     } catch (error) {
                         if (error.response && error.response.status === 422) {
                             const errors = error.response.data.errors;

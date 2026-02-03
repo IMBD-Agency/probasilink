@@ -19,6 +19,10 @@ Route::get('/', function () {
     return view('welcome', compact('countries'));
 });
 
+Route::get('/registered', function () {
+    return view('registered');
+})->name('registered');
+
 Auth::routes(['register' => false]);
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
